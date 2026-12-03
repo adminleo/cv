@@ -21,22 +21,22 @@ except ImportError:
     sys.exit("needs PyYAML:  pip install pyyaml")
 
 CSS = """
-:root{--ink:#1c1d22;--muted:#5d6370;--line:#e3e5ea;--accent:#6C5CE7;--sub:#2c2f38;
-  --side:#f7f7fb;--bg:#fff;--desk:#eceef2;--chip:#f1f2f6;--chip-ink:#4a505d;
-  --core:#e9e6fb;--core-ink:#3b2f8f;--track:#dde0ea;--land:#d9dce6;--plate:transparent}
+:root{--ink:#1f2328;--muted:#59636e;--line:#d1d9e0;--accent:#424a53;--sub:#424a53;
+  --side:#f6f8fa;--bg:#fff;--desk:#eaeef2;--chip:#f6f8fa;--chip-ink:#59636e;
+  --core:#eaeef2;--core-ink:#1f2328;--track:#d8dee4;--land:#d0d7de;--plate:transparent}
 /* Dark follows the reader's system unless they have said otherwise on this
    page; print always goes back to light, because a dark CV on paper is a
    cartridge of toner and an unreadable sheet. */
 @media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){--ink:#e7e9ef;--muted:#99a0ad;--line:#2a2f3a;
-    --accent:#9b8cf7;--sub:#c6ccd9;--side:#161a22;--bg:#10131a;--desk:#0a0c11;
-    --chip:#1e222c;--chip-ink:#b3bac7;--core:#2a2458;--core-ink:#cfc6ff;
-    --track:#2a2f3b;--land:#262b36;--plate:#f4f5f8;--plate-pad:.5rem;--note:#5d6370}
+  :root:not([data-theme="light"]){--ink:#e6edf3;--muted:#9198a1;--line:#30363d;
+    --accent:#adbac7;--sub:#adbac7;--side:#161b22;--bg:#0d1117;--desk:#010409;
+    --chip:#21262d;--chip-ink:#9198a1;--core:#30363d;--core-ink:#e6edf3;
+    --track:#30363d;--land:#21262d;--plate:#f4f5f8;--plate-pad:.5rem;--note:#59636e}
 }
-:root[data-theme="dark"]{--ink:#e7e9ef;--muted:#99a0ad;--line:#2a2f3a;
-  --accent:#9b8cf7;--sub:#c6ccd9;--side:#161a22;--bg:#10131a;--desk:#0a0c11;
-  --chip:#1e222c;--chip-ink:#b3bac7;--core:#2a2458;--core-ink:#cfc6ff;
-  --track:#2a2f3b;--land:#262b36;--plate:#f4f5f8;--plate-pad:.5rem;--note:#5d6370}
+:root[data-theme="dark"]{--ink:#e6edf3;--muted:#9198a1;--line:#30363d;
+  --accent:#adbac7;--sub:#adbac7;--side:#161b22;--bg:#0d1117;--desk:#010409;
+  --chip:#21262d;--chip-ink:#9198a1;--core:#30363d;--core-ink:#e6edf3;
+  --track:#30363d;--land:#21262d;--plate:#f4f5f8;--plate-pad:.5rem;--note:#59636e}
 *{box-sizing:border-box}
 body{margin:0;background:var(--desk);color:var(--ink);
   font:15px/1.5 CVSans,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
@@ -54,7 +54,7 @@ body{margin:0;background:var(--desk);color:var(--ink);
    gives the column two edges, and the eye follows the weaker one. */
 .avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;
   margin:0 0 1rem;background:var(--chip);
-  box-shadow:0 0 0 1.5px rgba(108,92,231,.45);
+  box-shadow:0 0 0 1.5px var(--line);
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* .side ul below sets a bullet indent and outranks a bare .contact,
    so this one is scoped too — otherwise the links sit a step to the
@@ -122,7 +122,7 @@ h3{margin:.7rem 0 .26rem;font-size:.7rem;font-weight:700;letter-spacing:.07em;
 .avail{margin:.1rem 0 0;font-size:.79rem;color:var(--ink);line-height:1.45}
 
 h1{margin:0;font-size:2.25rem;line-height:1.08;letter-spacing:-.02em;
-  font-weight:750;color:var(--accent)}
+  font-weight:750;color:var(--ink)}
 .headline{margin:.28rem 0 .9rem;color:var(--muted);font-weight:600;font-size:.95rem;
   letter-spacing:.01em}
 /* The profile is the one block long enough to be a rectangle, and it sits
@@ -246,10 +246,10 @@ footer a{color:var(--muted)}
   .topbar{display:none}
   /* Paper is light, whatever the screen was. A dark CV on paper is a wasted
      cartridge and an unreadable sheet. */
-  :root,:root[data-theme="dark"]{--ink:#1c1d22;--muted:#5d6370;--line:#e3e5ea;
-    --accent:#6C5CE7;--sub:#2c2f38;--side:#f7f7fb;--bg:#fff;--desk:#fff;
-    --chip:#f1f2f6;--chip-ink:#4a505d;--core:#e9e6fb;--core-ink:#3b2f8f;
-    --track:#dde0ea;--land:#d9dce6;--plate:transparent;--plate-pad:0}
+  :root,:root[data-theme="dark"]{--ink:#1f2328;--muted:#59636e;--line:#d1d9e0;
+    --accent:#424a53;--sub:#424a53;--side:#f6f8fa;--bg:#fff;--desk:#fff;
+    --chip:#f6f8fa;--chip-ink:#59636e;--core:#eaeef2;--core-ink:#1f2328;
+    --track:#d8dee4;--land:#d0d7de;--plate:transparent;--plate-pad:0}
   /* The page is 210 mm wide, not a browser window. Everything is sized in rem
      off the root, so one declaration scales the whole document down to a size
      that reads properly on paper. */
