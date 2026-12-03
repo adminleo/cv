@@ -45,7 +45,11 @@ body{margin:0;background:var(--desk);color:var(--ink);
   border:1px solid var(--line);display:grid;grid-template-columns:62mm 1fr;
   grid-template-rows:1fr auto}
 .sheet + .sheet{margin-top:1.5rem}
-.side{background:var(--side);padding:2rem 1.15rem 2rem 1.05rem;
+/* Die Spalte nimmt den Verlauf des Portraets leise auf: ein Hauch
+   Schwarz nach unten, als Lage ueber --side, damit es in beiden
+   Themes traegt und die Schrift lesbar bleibt. */
+.side{background:linear-gradient(180deg,rgba(13,17,23,0) 0%,rgba(13,17,23,.045) 55%,rgba(13,17,23,.10) 100%),var(--side);
+  padding:2rem 1.15rem 2rem 1.05rem;
   border-right:1px solid var(--line);
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 .main{padding:2.2rem 2.4rem}
@@ -53,7 +57,10 @@ body{margin:0;background:var(--desk);color:var(--ink);
 /* Left, not centred. A centred portrait over left-aligned contact lines
    gives the column two edges, and the eye follows the weaker one. */
 .avatar{width:92px;height:92px;border-radius:50%;object-fit:cover;display:block;
-  margin:0 0 1rem;background:var(--chip);
+  margin:0 0 1rem;
+  /* Dunkler Verlauf als Maske hinter dem freigestellten Portraet —
+     die PNG ist transparent, der Verlauf traegt sie. */
+  background:linear-gradient(165deg,#3d444d 0%,#1b1f24 55%,#0d1117 100%);
   box-shadow:0 0 0 1.5px var(--line);
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* .side ul below sets a bullet indent and outranks a bare .contact,
