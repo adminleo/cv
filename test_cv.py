@@ -69,7 +69,8 @@ class PublicCV(unittest.TestCase):
         shape = {lang: (len(cv["experience"]), len(cv["skills"]),
                         len([x for x in cv["projects"] if x.get("featured")]),
                         len(cv["languages"]), len(cv["publications"]),
-                        len(cv["kpis"]), len(cv["credentials"]))
+                        len(cv["kpis"]), len(cv["credentials"]),
+                        len(cv["certificates"]), len(cv["engagement"]))
                  for lang, cv in EDITIONS.items()}
         self.assertEqual(len(set(shape.values())), 1, shape)
 
@@ -155,14 +156,52 @@ class PublicCV(unittest.TestCase):
 
     def test_the_data_science_programme_is_its_own_entry(self):
         """It is a full-time activity, so it belongs in the timeline rather
-        than in a subordinate clause of another role — and in the certificates
-        line, because that is where a reader looks for it."""
+        than in a subordinate clause of another role — and among the
+        certificates, because that is where a reader looks for it."""
         for cv in EDITIONS.values():
             wbs = [r for r in cv["experience"] if "WBS" in r["company"]]
             self.assertEqual(len(wbs), 1, "the programme is not in the timeline")
-            certs = " ".join(str(x.get("note", "")) + str(x.get("company", ""))
-                             for x in cv["education"])
-            self.assertIn("WBS", certs)
+            bodies = " ".join(c["body"] for c in cv["certificates"])
+            self.assertIn("WBS", bodies)
+
+    def test_every_certificate_says_what_it_is_and_where_to_check_it(self):
+        """A line that reads "Certified ExO Consultant" and stops is a word a
+        reader cannot do anything with: the sentence says what the programme
+        was, and the link lets them look the issuing body up themselves."""
+        for lang, cv in EDITIONS.items():
+            page = build.render(cv, lang_code=lang)
+            for c in cv["certificates"]:
+                self.assertTrue(c.get("note"), c["name"])
+                self.assertIn(build.e(c["note"]), page, c["name"])
+                if c["body"] != "Futury":
+                    self.assertTrue(c.get("url", "").startswith("https://"), c["name"])
+                    self.assertIn(c["url"], page, c["name"])
+
+    def test_the_membership_logos_are_backed_by_what_i_actually_do_there(self):
+        """The logos in the sidebar only say "member". The three working groups
+        are the contribution, so they belong in the body in words."""
+        for lang, cv in EDITIONS.items():
+            page = build.render(cv, lang_code=lang)
+            groups = next(x for x in cv["engagement"] if "KI" in x["name"])
+            self.assertIn(build.e(groups["note"]), page)
+            for word in (("Wissensgraphen", "KI-Betrieb", "Bildung") if lang == "de"
+                         else ("knowledge graphs", "locally", "education")):
+                self.assertIn(word, groups["note"], word)
+            rotaract = next(x for x in cv["engagement"] if "Rotaract" in x["name"])
+            self.assertIn(build.e(rotaract["role"]), page)
+
+    def test_the_research_allowance_names_what_was_researched(self):
+        """A seal on its own is an authority's logo. What makes it worth the
+        space is the subject it was granted for, so the certificate, the KPI
+        and the project it belongs to have to say the same word."""
+        for lang, cv in EDITIONS.items():
+            word = "neurosymbolisch" if lang == "de" else "neurosymbolic"
+            seal = next(c for c in cv["credentials"] if "FZulG" in c["note"])
+            self.assertIn(word, seal["note"].lower(), lang)
+            kpi = next(k for k in cv["kpis"] if "BSFZ" in k["figure"])
+            self.assertIn(word, kpi["label"].lower(), lang)
+            proj = next(p for p in cv["projects"] if word in p["title"].lower())
+            self.assertIn("BSFZ", proj["period"], lang)
 
     def test_every_pin_is_on_the_map(self):
         for pin in CV.get("map", {}).get("pins", []):

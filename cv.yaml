@@ -48,7 +48,7 @@ kpis:
   - { figure: "1 M+",      label: "lines of code since 01/2026, built agentically" }
   - { figure: "~€3 M",     label: "funding and financing raised" }
   - { figure: "~100",      label: "people led internationally" }
-  - { figure: "BSFZ 2026", label: "R&D certified (German research allowance)" }
+  - { figure: "BSFZ 2026", label: "R&D certified: neurosymbolic AI" }
 
 experience:
   - title: Data Science & AI programme (full time)
@@ -75,7 +75,7 @@ experience:
     bullets:
       - Built a knowledge-graph decision-intelligence platform from the first line of code to a productive on-premise proof of concept with a city administration and to enterprise tenants; in 2026 replaced the monolith with a service platform including dedicated identity (OIDC) and billing services
       - Introduced an AI-enabled engineering operating model — ticket as specification, agents with MCP access, human review and tests, a confirmation gate before irreversible actions, AI consumption tracked per project and role
-      - "Product management in publicly funded R&D: consortium rounds, roadmap steered against funding goals, ~€2.5 M funding volume coordinated; lead of a BSFZ-certified R&D project on the German Deutschland-Stack and FITKO standards (XÖV, FIM/LeiKa, NOOTS)"
+      - "Product management in publicly funded R&D: consortium rounds, roadmap steered against funding goals, ~€2.5 M funding volume coordinated; lead of the BSFZ-certified R&D project on neurosymbolic, evidence-bound AI, applied to the German Deutschland-Stack and FITKO standards (XÖV, FIM/LeiKa, NOOTS)"
       - "Regulated environments: AI architecture and business value at C-level with a stock-exchange group, a listed commercial-property bank and a DAX-listed healthcare group"
 
   - title: Head of Operations & Co-Founder
@@ -98,11 +98,10 @@ experience:
     location: Greifswald · Java-centric enterprise finance environment
     summary: >-
       Beyond-banking venture of the German savings banks group, mandated by the
-      DSGV: took the platform from concept to roll-out, holding business units,
-      engineering and the executive board together in a heavily regulated
-      environment.
+      DSGV: platform from concept to roll-out, holding business units,
+      engineering and the board together in a heavily regulated environment.
     bullets:
-      - Designed and delivered a headless CMS and a multi-vendor commerce system, with interfaces to the group's Java-based core systems
+      - Delivered a headless CMS and a multi-vendor commerce system, with interfaces to the group's Java-based core systems
       - "Proxy product owner for three shareholder savings banks: consolidated and prioritised requirements, prepared committee decisions, reported to the executive board"
       - "Pitched jointly with the board to the German Savings Banks Association: €500,000 in funding secured"
 
@@ -159,13 +158,12 @@ skills:
 projects:
   - title: "Neurosymbolic reasoning layer — propose neurally, verify symbolically"
     featured: true
-    period: 2026 – present · founder, architect & lead · publicly funded R&D
-    tech: Python · knowledge graph · OWL/SHACL-style constraints · GraphRAG · open models · automated test suite
+    period: 2026 – present · founder, architect & lead · BSFZ-certified R&D
+    tech: Python · knowledge graph · OWL/SHACL constraints · GraphRAG · open models · test suite
     summary: >-
       Model output bound claim by claim to a grounded graph: supported or open,
       never guessed. Decomposition, check, verdict — with a citation path that runs
-      deterministically, without a model. Grounded on official registers and
-      standards, refreshed through source adapters.
+      deterministically, without a model. Grounded on official registers.
   - title: "AI application and funding assistant for the public sector"
     period: 2026 – present · founder & lead
     tech: Python · Next.js/TypeScript · Java 21 / Spring Boot 3 · PostgreSQL · Docker · GitHub Actions · AWS
@@ -177,7 +175,6 @@ projects:
       Traceability and data sovereignty as design constraints.
 
   - title: "AI-enabled engineering operating model"
-    featured: true
     period: 2024 – present · owner · over 1 million lines of code since 01/2026
     tech: Agentic coding · Anthropic/OpenAI/Gemini APIs · Ollama on-premise · MCP · GitHub Actions · ADRs · offline test gates
     summary: >-
@@ -200,14 +197,12 @@ projects:
   - title: "Knowledge-graph decision intelligence — open-core platform"
     featured: true
     period: 2024 – present · founder, architect & lead
-    tech: Next.js/TypeScript · Python/FastAPI microservices · PostgreSQL/pgvector · graph DB · GPU worker · Docker · Kubernetes/Terraform · AGPL-3.0 + commercial licence
+    tech: Next.js/TypeScript · Python/FastAPI · PostgreSQL/pgvector · graph DB · GPU worker · Kubernetes · AGPL-3.0 + commercial licence
     summary: >-
       Architecture, product ownership and delivery from the first line of code
       to paying tenants: language models bound to a verifiable knowledge store,
       auditable, cloud or fully on-premise. In 2026 I replaced the monolith with
-      a service platform carrying its own identity and billing. Open core — a
-      tenant is configuration, while grounding, isolation, provenance and the
-      confirmation gate stay in the core.
+      a service platform carrying its own identity and billing.
   - title: "Breast-cancer early detection — native mobile and web"
     period: 2023 – 2025 · head of operations / venture lead
     tech: Native iOS/Android · web · MongoDB · AI companion · ultrasound analysis (BI-RADS)
@@ -231,12 +226,6 @@ education:
     note: no degree awarded
     period: ≈ 90 ECTS · GPA 1.7 (German scale)
     company: BSP Business School Berlin · University of Greifswald
-  - title: Certificates and programmes
-    period: 2020 – 2026
-    company: OpenExO · Ironhack · Futury · WBS Coding School
-    note: >-
-      Certified ExO Consultant; UX/UI design bootcamp; accelerator programme;
-      data science with Python and SQL (in progress)
 
 languages:
   # Plain words rather than invented CEFR grades for the last three: a CV that
@@ -254,10 +243,10 @@ availability:
   - Creativate parallel, 5–10 h/week
 
 publications:
-  - title: grounded-ai-evals — a four-layer method for evaluating AI that answers with evidence
+  - title: grounded-ai-evals — a four-layer method for evaluating AI that cites its sources
     note: Library and release gate, Apache-2.0
     doi: 10.5281/zenodo.24100702
-  - title: Governed graph growth — keeping a continuously ingested knowledge graph trustworthy
+  - title: Governed graph growth — keeping a continuously ingested graph trustworthy
     note: Technical note, CC BY 4.0
     doi: 10.5281/zenodo.24099664
 
@@ -274,21 +263,59 @@ credentials:
     logo: bmftr
     alt: German Federal Ministry of Research, Technology and Space
     height: 52
-    note: "Funded R&D: consortium rounds, roadmap against funding goals, ~€2.5 M coordinated."
+    note: "Funded R&D on evidence-bound AI: consortium rounds, roadmap against funding goals, ~€2.5 M coordinated."
   - label: Certified by
     logo: bsfz-siegel
     alt: BSFZ — certificate under the German Research Allowance Act
     height: 52
     layout: pair
-    note: "Certificate under the German Research Allowance Act (FZulG), granted 08/2026."
+    note: "German research allowance (FZulG), granted 08/2026, for the research into neurosymbolic, evidence-bound AI."
   - label: Memberships
     layout: row
     marks:
       - { logo: ki-bundesverband, alt: German AI Association, height: 21 }
       - { logo: ki-park, alt: KI Park e.V., height: 19, text: KI Park e.V. }
-    note: "German AI Association and KI Park e. V. — sovereign AI, EU AI Act."
+    note: "Active in three working groups — see Engagement."
   - label: Voluntary work
     logo: rotaract
     alt: Rotaract Club Berlin International
     height: 24
-    note: "Founding vice-president, Rotaract Club Berlin International."
+    note: "Founding vice-president — built the club, social projects."
+
+# A certification that stands there as a name says nothing. Each line says what
+# is behind it and where it can be read up.
+certificates:
+  - name: Certified ExO Consultant
+    body: OpenExO
+    url: "https://openexo.com"
+    note: >-
+      Framework for exponential organisation design: name the levers, make
+      progress measurable.
+  - name: UX/UI design bootcamp
+    body: Ironhack
+    url: "https://www.ironhack.com"
+    note: >-
+      User research, wireframes, prototyping, design systems — the design side
+      of my work.
+  - name: Data science (in progress)
+    body: WBS Coding School
+    url: "https://www.wbscodingschool.com"
+    note: >-
+      Python, SQL, machine learning, data pipelines — every chapter a public
+      repo.
+  - name: Accelerator programme
+    body: Futury
+    url: "https://futury.io"
+    note: Validation, business model and pitch for early ventures.
+
+# A logo in the sidebar says "member". This says what I do there.
+engagement:
+  - name: KI Bundesverband (German AI Association) · KI Park e. V.
+    role: Member
+    url: "https://ki-verband.de"
+    note: >-
+      Working groups on knowledge graphs, on running AI locally and on AI in
+      education — the same three questions my products hang on.
+  - name: Rotaract Club Berlin International
+    role: Founding vice-president
+    note: Built the club, board work, social projects.

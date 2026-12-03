@@ -26,7 +26,8 @@ labels:
   online: Lebenslauf online
   always: Immer die aktuelle Fassung dieses Lebenslaufs.
   experience: Berufserfahrung
-  education: Ausbildung
+  education: Ausbildung & Zertifikate
+  engagement: Engagement
   projects: Ausgewählte Projekte
   rest: "Der Rest, mit Code und Befunden:"
   publications: Veröffentlichungen
@@ -73,7 +74,7 @@ kpis:
   - { figure: "1 Mio.+",   label: "Zeilen Code seit 01/2026, agentisch gebaut" }
   - { figure: "~3 Mio. €", label: "Förderung und Finanzierung eingeworben" }
   - { figure: "~100",      label: "Personen international geführt" }
-  - { figure: "BSFZ 2026", label: "F&E-zertifiziert (Forschungszulage)" }
+  - { figure: "BSFZ 2026", label: "F&E-zertifiziert: neurosymbolische KI" }
 
 experience:
   - title: Weiterbildung Data Science & KI (Vollzeit)
@@ -101,7 +102,7 @@ experience:
     bullets:
       - Wissensgraph-Plattform für Entscheidungsintelligenz von der ersten Zeile bis zum produktiven On-Premise-PoC mit einer Stadtverwaltung und zu Enterprise-Tenants gebaut; 2026 den Monolithen durch eine Service-Plattform mit eigenem Identitäts- (OIDC) und Billing-Dienst ersetzt
       - KI-gestütztes Engineering-Betriebsmodell eingeführt — Ticket als Spezifikation, Agenten mit MCP-Zugriff, Review und Tests durch Menschen, Bestätigungs-Gate vor irreversiblen Aktionen, KI-Verbrauch je Projekt und Rolle erfasst
-      - "Produktmanagement in geförderter F&E: Konsortialrunden, Roadmap gegen Förderziele gesteuert, ~2,5 Mio. € Fördervolumen koordiniert; Lead eines BSFZ-zertifizierten F&E-Projekts im Umfeld von Deutschland-Stack und FITKO-Standards (XÖV, FIM/LeiKa, NOOTS)"
+      - "Produktmanagement in geförderter F&E: Konsortialrunden, Roadmap gegen Förderziele gesteuert, ~2,5 Mio. € Fördervolumen koordiniert; Lead des BSFZ-bescheinigten F&E-Projekts zu neurosymbolischer, belegbarer KI, angewandt auf Deutschland-Stack und FITKO-Standards (XÖV, FIM/LeiKa, NOOTS)"
       - "Regulierte Umfelder: KI-Architektur und Business-Value auf C-Level mit einer Börsengruppe, einer börsennotierten Gewerbeimmobilienbank und einem DAX-notierten Gesundheitskonzern"
 
   - title: Head of Operations & Mitgründer
@@ -125,11 +126,11 @@ experience:
     location: Greifswald · Java-geprägtes Enterprise-Finanzumfeld
     summary: >-
       Beyond-Banking-Vorhaben der Sparkassen-Finanzgruppe im Auftrag des DSGV:
-      die Plattform vom Konzept bis zum Rollout gebracht, Fachbereich,
-      Entwicklung und Vorstand in einem stark regulierten Umfeld zusammengehalten.
+      Plattform vom Konzept bis zum Rollout, Fachbereich, Entwicklung und
+      Vorstand in einem stark regulierten Umfeld zusammengehalten.
     bullets:
-      - Headless CMS und Multi-Vendor-Commerce konzipiert und umgesetzt, mit Schnittstellen zu den Java-Kernsystemen
-      - "Proxy Product Owner für drei Gesellschafter-Sparkassen: Anforderungen gebündelt und priorisiert, Gremienentscheidungen vorbereitet, Vorstandsreporting"
+      - Headless CMS und Multi-Vendor-Commerce umgesetzt, mit Schnittstellen zu den Java-Kernsystemen
+      - "Proxy Product Owner für drei Gesellschafter-Sparkassen: Anforderungen gebündelt, Gremienentscheidungen vorbereitet, Vorstandsreporting"
       - "Mit dem Vorstand beim DSGV gepitcht: 500.000 € Finanzierung eingeworben"
 
   - title: Transformations- & Technologieberater (ExO)
@@ -185,13 +186,13 @@ skills:
 projects:
   - title: "Neurosymbolische Reasoning-Schicht — neuronal vorschlagen, symbolisch prüfen"
     featured: true
-    period: 2026 – heute · Gründer, Architekt & Lead · geförderte F&E
+    period: 2026 – heute · Gründer, Architekt & Lead · BSFZ-bescheinigte F&E
     tech: Python · Wissensgraph · OWL/SHACL-Constraints · GraphRAG · offene Modelle · Testsuite
     summary: >-
       Forschungsrichtung und Systementwurf: Modellausgaben werden Aussage für
       Aussage an einen belegten Graphen gebunden — gestützt oder offen, nie
-      geraten. Der Zitationspfad läuft deterministisch, ohne Modell, verankert
-      in amtlichen Registern. Mit DOI veröffentlicht.
+      geraten. Der Zitationspfad läuft deterministisch, ohne Modell. Mit DOI
+      veröffentlicht.
 
   - title: "KI-Antrags- und Förderassistent für die öffentliche Hand"
     period: 2026 – heute · Gründer & Lead
@@ -204,7 +205,6 @@ projects:
       Nachvollziehbarkeit und Datenhoheit als Entwurfsbedingung.
 
   - title: "KI-gestütztes Engineering-Betriebsmodell"
-    featured: true
     period: 2024 – heute · verantwortlich · über 1 Mio. Zeilen Code seit 01/2026
     tech: Agentisches Coding · Anthropic/OpenAI/Gemini · Ollama on-premise · MCP · GitHub Actions · ADRs · Offline-Test-Gates
     summary: >-
@@ -228,13 +228,13 @@ projects:
   - title: "Wissensgraph-Entscheidungsintelligenz — Open-Core-Plattform"
     featured: true
     period: 2024 – heute · Gründer, Architekt & Lead
-    tech: Next.js/TypeScript · Python/FastAPI · PostgreSQL/pgvector · Graph-DB · GPU-Worker · Docker · Kubernetes · AGPL-3.0 + kommerziell
+    tech: Next.js/TypeScript · Python/FastAPI · PostgreSQL/pgvector · Graph-DB · GPU-Worker · Kubernetes · AGPL-3.0 + kommerziell
     summary: >-
       Architektur, Produktverantwortung und Delivery von der ersten Zeile bis zu
       zahlenden Mandanten: Sprachmodelle an einen prüfbaren Wissensspeicher
       gebunden, auditierbar, Cloud oder vollständig on-premise. 2026 den
       Monolithen durch eine Service-Plattform mit eigenem Identitäts- und
-      Billing-Dienst ersetzt. Open Core: ein Mandant ist Konfiguration.
+      Billing-Dienst ersetzt.
 
   - title: "Brustkrebs-Früherkennung — native Mobile- und Web-Anwendung"
     period: 2023 – 2025 · Head of Operations / Venture Lead
@@ -260,12 +260,6 @@ education:
     note: ohne Abschluss
     period: ≈ 90 ECTS · Ø 1,7
     company: BSP Business School Berlin · Universität Greifswald
-  - title: Zertifikate und Programme
-    period: 2020 – 2026
-    company: OpenExO · Ironhack · Futury · WBS Coding School
-    note: >-
-      Certified ExO Consultant; UX/UI-Design-Bootcamp; Accelerator-Programm;
-      Data Science mit Python und SQL (läuft)
 
 languages:
   - { name: Deutsch,    level: Muttersprache }
@@ -294,23 +288,60 @@ credentials:
     logo: bmftr
     alt: Bundesministerium für Forschung, Technologie und Raumfahrt
     height: 52
-    note: "Geförderte F&E: Konsortialrunden, Roadmap gegen Förderziele, ~2,5 Mio. € koordiniert."
+    note: "Geförderte F&E zu belegbarer KI: Konsortialrunden, Roadmap gegen Förderziele, ~2,5 Mio. € koordiniert."
   - label: Zertifiziert durch
     logo: bsfz-siegel
     alt: BSFZ — Bescheinigung nach dem Forschungszulagengesetz
     height: 52
     layout: pair
-    note: "Bescheinigung nach dem Forschungszulagengesetz (FZulG), Bescheid 08/2026."
+    note: "Forschungszulage (FZulG), Bescheid 08/2026, für die Forschung an neurosymbolischer, belegbarer KI."
   - label: Mitgliedschaften
     layout: row
     marks:
       - { logo: ki-bundesverband, alt: KI Bundesverband, height: 21 }
       - { logo: ki-park, alt: KI Park e.V., height: 19, text: KI Park e.V. }
-    # TODO (Leo): Arbeitsgruppen und Themen ergänzen, dann wird aus der
-    # Mitgliedschaft ein Beitrag.
-    note: "KI Bundesverband und KI Park e. V. — souveräne KI und EU AI Act."
+    note: "Aktiv in drei Arbeitsgruppen — siehe Engagement."
+
   - label: Ehrenamt
     logo: rotaract
     alt: Rotaract Club Berlin International
     height: 24
-    note: "Gründungsvizepräsident Rotaract Club Berlin International — Clubaufbau, soziale Projekte."
+    note: "Gründungsvizepräsident — Clubaufbau, soziale Projekte."
+
+# Eine Zertifizierung, die nur als Name dasteht, sagt nichts. Jede Zeile sagt,
+# was dahintersteht und wo man es nachlesen kann.
+certificates:
+  - name: Certified ExO Consultant
+    body: OpenExO
+    url: "https://openexo.com"
+    note: >-
+      Rahmenwerk für exponentielles Organisationsdesign: Hebel benennen,
+      Fortschritt messbar machen.
+  - name: UX/UI-Design-Bootcamp
+    body: Ironhack
+    url: "https://www.ironhack.com"
+    note: >-
+      Nutzerforschung, Wireframes, Prototyping, Design-Systeme — die
+      Entwurfsseite meiner Arbeit.
+  - name: Data Science (läuft)
+    body: WBS Coding School
+    url: "https://www.wbscodingschool.com"
+    note: >-
+      Python, SQL, Machine Learning, Datenpipelines — jedes Kapitel als
+      öffentliches Repo.
+  - name: Accelerator-Programm
+    body: Futury
+    url: "https://futury.io"
+    note: Validierung, Geschäftsmodell und Pitch für frühe Vorhaben.
+
+# Ein Logo in der Spalte sagt „Mitglied“. Hier steht, was ich dort tue.
+engagement:
+  - name: KI Bundesverband · KI Park e. V.
+    role: Mitglied
+    url: "https://ki-verband.de"
+    note: >-
+      Arbeitsgruppen zu Wissensgraphen, zum lokalen KI-Betrieb und zu KI in der
+      Bildung — dieselben drei Fragen, an denen meine Produkte hängen.
+  - name: Rotaract Club Berlin International
+    role: Gründungsvizepräsident
+    note: Club aufgebaut, Vorstandsarbeit, soziale Projekte.

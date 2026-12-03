@@ -68,7 +68,7 @@ body{margin:0;background:var(--desk);color:var(--ink);
 .contact a:hover{color:var(--accent)}
 
 h2{display:flex;align-items:center;gap:.38rem;
-  margin:1.15rem 0 .5rem;font-size:.82rem;font-weight:700;letter-spacing:.09em;
+  margin:.92rem 0 .42rem;font-size:.82rem;font-weight:700;letter-spacing:.09em;
   text-transform:uppercase;color:var(--accent)}
 h2 svg{width:13px;height:13px;flex:0 0 auto;stroke-width:2.1}
 /* Two of these are small marks beside a short word and were disappearing
@@ -160,11 +160,14 @@ h1{margin:0;font-size:2.25rem;line-height:1.08;letter-spacing:-.02em;
 .role-period{color:var(--muted);font-size:.78rem;white-space:nowrap}
 .role-meta{font-size:.86rem;font-weight:600;margin-top:.12rem}
 .role-loc{color:var(--muted);font-size:.78rem;margin-top:.08rem}
-.role-sum{margin:.38rem 0 0;font-size:.86rem;color:var(--ink)}
-.main ul{margin:.4rem 0 0;padding-left:1.05rem}
-.main li{margin:.17rem 0;font-size:.845rem;color:var(--ink)}
+.role-sum{margin:.34rem 0 0;font-size:.86rem;line-height:1.43;color:var(--ink)}
+.role.flat{margin-bottom:.46rem}
+.role.flat .role-sum{margin-top:.1rem;font-size:.8rem;color:var(--muted)}
+.role.flat .role-title a{color:inherit;text-decoration:none;border-bottom:1px solid var(--track)}
+.main ul{margin:.34rem 0 0;padding-left:1.05rem}
+.main li{margin:.14rem 0;font-size:.845rem;line-height:1.43;color:var(--ink)}
 
-.proj{margin:0 0 .8rem;page-break-inside:avoid}
+.proj{margin:0 0 .66rem;page-break-inside:avoid}
 .proj-title{font-weight:700;font-size:.97rem;letter-spacing:-.005em}
 .proj-period{color:var(--muted);font-size:.76rem;margin-top:.08rem}
 /* The tech list was the weakest information on the page wearing the strongest
@@ -178,7 +181,7 @@ h1{margin:0;font-size:2.25rem;line-height:1.08;letter-spacing:-.02em;
    alone disappears at this size, and a reader scanning only these should come
    away with the right twelve words. */
 .chip.core{background:var(--core);color:var(--core-ink);font-weight:600}
-.proj-sum{margin:.32rem 0 0;font-size:.865rem;color:var(--ink)}
+.proj-sum{margin:.28rem 0 0;font-size:.855rem;line-height:1.42;color:var(--ink)}
 .note{font-size:.84rem;color:var(--ink);margin:0}
 .marks{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;margin:.15rem 0 0}
 .marks.row{flex-direction:row;align-items:center;gap:.7rem;flex-wrap:wrap}
@@ -197,7 +200,7 @@ h1{margin:0;font-size:2.25rem;line-height:1.08;letter-spacing:-.02em;
 .marks{background:var(--plate);border-radius:5px;padding:var(--plate-pad,0)}
 .mark{display:block;width:auto;max-width:100%;object-fit:contain}
 .marks .txt{font-size:.78rem;color:var(--muted);font-weight:600}
-.pub{margin:0 0 .45rem}
+.pub{margin:0 0 .34rem}
 .pub-t{font-size:.85rem;font-weight:650}
 .pub-m{font-size:.76rem;color:var(--muted)}
 .inline-note{color:var(--muted);font-weight:400;font-size:.8rem;text-transform:none}
@@ -335,6 +338,8 @@ SECTION = dict(
               '<path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/>'),
     publications=_i('<path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h4"/>'
                     '<path d="M9 13h6M9 17h6"/>'),
+    engagement=_i('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>'
+                  '<path d="M16 5.2a3.5 3.5 0 0 1 0 5.6"/><path d="M18 14.6a6.5 6.5 0 0 1 3.5 5.4"/>'),
 )
 
 ICONS = dict(
@@ -364,7 +369,9 @@ LABELS = dict(
     map="Where the work was", languages="Languages", credentials="Credentials",
     online="This CV, online", always="Always the current version.",
     availability="Availability",
-    experience="Experience", education="Education", projects="Selected projects",
+    experience="Experience", education="Education & certificates",
+    projects="Selected projects",
+    engagement="Engagement",
     rest="The rest, with code and findings:", publications="Publications",
     role="Technical Product Owner",
     generated="Generated from <code>cv.yaml</code>. Clients are described rather "
@@ -540,6 +547,16 @@ def project(p):
             f'<p class="proj-sum">{e(p["summary"])}</p></div>')
 
 
+def listing(x, right_key):
+    name = e(x["name"])
+    if x.get("url"):
+        name = f'<a href="{e(x["url"])}">{name}</a>'
+    return (f'<div class="role flat"><div class="role-head">'
+            f'<span class="role-title">{name}</span>'
+            f'<span class="role-period">{e(x.get(right_key, ""))}</span></div>'
+            f'<p class="role-sum">{e(x["note"])}</p></div>')
+
+
 def edu(x):
     note = f' <span class="inline-note">({e(x["note"])})</span>' if x.get("note") else ""
     return (f'<div class="role"><div class="role-head">'
@@ -659,6 +676,9 @@ def render(cv, nav=(), lang_code="en"):
     <div class="tl">{''.join(role(r) for r in cv['experience'][3:])}</div>
     <h2>{SECTION["education"]}{e(L["education"])}</h2>
     {''.join(edu(x) for x in cv['education'])}
+    {''.join(listing(x, "body") for x in cv['certificates'])}
+    <h2>{SECTION["engagement"]}{e(L["engagement"])}</h2>
+    {''.join(listing(x, "role") for x in cv['engagement'])}
     <h2>{SECTION["projects"]}{e(L["projects"])}</h2>
     {''.join(project(x) for x in shown)}
     <p class="note">{e(L['rest'])} <a href="https://github.com/adminleo">github.com/adminleo</a></p>
