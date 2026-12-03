@@ -69,7 +69,7 @@ class PublicCV(unittest.TestCase):
         shape = {lang: (len(cv["experience"]), len(cv["skills"]),
                         len([x for x in cv["projects"] if x.get("featured")]),
                         len(cv["languages"]), len(cv["publications"]),
-                        len(cv["kpis"]), len(cv["strengths"]))
+                        len(cv["kpis"]), len(cv["credentials"]))
                  for lang, cv in EDITIONS.items()}
         self.assertEqual(len(set(shape.values())), 1, shape)
 
@@ -124,13 +124,45 @@ class PublicCV(unittest.TestCase):
                         "Education", "Languages", "Research"):
             self.assertIn(heading, self.page)
 
-    def test_bar_labels_survived_the_yaml(self):
-        """An unquoted comma inside { } ends the value: "Applied AI, agents &
-        LLM orchestration" parsed as the name "Applied AI" plus a stray key,
-        and the page rendered the short half without complaining."""
-        for b in CV.get("strengths", []):
-            self.assertEqual(set(b), {"name", "level"}, f"stray keys: {b}")
-            self.assertIsInstance(b["level"], int, b)
+    def test_every_competence_names_where_it_is_evidenced(self):
+        """The rule that replaced the bars. A cluster of chips with no source
+        is a list anybody could type; the line underneath is what makes it a
+        claim about this career. A group that loses its `proof` loses the
+        point of the section, and nothing on the page would show it."""
+        for g in CV["skills"]:
+            self.assertTrue(g.get("proof"), f"no source: {g['group']}")
+            self.assertIn(build.e(g["proof"]), self.page, g["group"])
+
+    def test_no_self_assessment_scale_is_left_on_the_page(self):
+        """Loom feedback, 03.12.2026: a bar on a self-assessment claims a
+        precision nobody audited. The order carries it instead — so neither the
+        markup nor the old percentages may come back."""
+        for gone in ("bar-f", "bar-t", 'class="bar"', "width:95%", "width:90%"):
+            self.assertNotIn(gone, self.page, gone)
+        for cv in EDITIONS.values():
+            self.assertNotIn("strengths", cv)
+            for l in cv["languages"]:
+                self.assertNotIn("bar", l, l)
+
+    def test_every_credential_carries_its_sentence(self):
+        """A ministry logo says something was funded and nothing about what, by
+        whom or when. The note is the part a reader can check, so no mark goes
+        on the page without one."""
+        for c in CV["credentials"]:
+            self.assertTrue(c.get("note"), c["label"])
+            self.assertIn(build.e(c["note"]), self.page, c["label"])
+            self.assertTrue(c.get("logo") or c.get("marks"), c["label"])
+
+    def test_the_data_science_programme_is_its_own_entry(self):
+        """It is a full-time activity, so it belongs in the timeline rather
+        than in a subordinate clause of another role — and in the certificates
+        line, because that is where a reader looks for it."""
+        for cv in EDITIONS.values():
+            wbs = [r for r in cv["experience"] if "WBS" in r["company"]]
+            self.assertEqual(len(wbs), 1, "the programme is not in the timeline")
+            certs = " ".join(str(x.get("note", "")) + str(x.get("company", ""))
+                             for x in cv["education"])
+            self.assertIn("WBS", certs)
 
     def test_every_pin_is_on_the_map(self):
         for pin in CV.get("map", {}).get("pins", []):
@@ -141,29 +173,15 @@ class PublicCV(unittest.TestCase):
         self.assertIn("orcid.org", self.page)
 
 
-class TestTheQRCode(unittest.TestCase):
-    """A QR code that does not scan is worse than no QR code: it is printed on
-    the page claiming to work. The matrix comes from a real encoder, so the
-    only thing that can break it here is the drawing — rects are merged across
-    horizontal runs, and an off-by-one in that merge is invisible to the eye.
-    So read the drawing back and compare it with the matrix."""
+class TestTheOnlineAddress(unittest.TestCase):
+    """The QR code is gone — Loom feedback, 03.12.2026: nobody takes a phone
+    out to read a CV. What has to survive is the address itself, written out
+    and clickable."""
 
-    def setUp(self):
-        self.rows = [l for l in (ROOT / "assets" / "qr-cv.txt").read_text().splitlines()
-                     if l and not l.startswith("#")]
-
-    def test_the_drawing_matches_the_matrix(self):
-        n = len(self.rows)
-        grid = [["0"] * n for _ in range(n)]
-        for x, y, w in re.findall(
-                r'<rect x="(\d+)" y="(\d+)" width="(\d+)" height="1"/>', build.qr()):
-            for i in range(int(w)):
-                grid[int(y)][int(x) + i] = "1"
-        self.assertEqual(["".join(r) for r in grid], self.rows)
-
-    def test_it_points_at_the_live_cv(self):
-        head = (ROOT / "assets" / "qr-cv.txt").read_text().splitlines()[0]
-        self.assertEqual(head, "# https://adminleo.github.io/cv")
+    def test_the_page_gives_the_address_as_a_link(self):
+        page = build.render(EDITIONS["de"], lang_code="de")
+        self.assertIn('href="https://adminleo.github.io/cv"', page)
+        self.assertNotIn("<svg class=\"qr\"", page)
 
 
 class TestThePortrait(unittest.TestCase):

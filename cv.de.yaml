@@ -13,18 +13,18 @@ labels:
   cv: Lebenslauf
   strengths: Stärken
   skills: Kompetenzen
-  unit: "Selbsteinschätzung: wie viel davon ich selbst trage."
-  steps: [führend, stark, solide, lesen & steuern]
+  # Keine Skala und kein Balken: die Reihenfolge ist die Aussage, und jede
+  # Zeile nennt die Stelle, an der sie belegt ist.
+  order_note: "Nach Stärke geordnet, je mit Fundstelle."
+  proof: "Belegt in"
+  skills_note: >-
+    Eigene Entwicklungsarbeit: lesen, prüfen, steuern — getippt wird
+    agentisch, unter meinem Review.
   map: Einsatzorte
   languages: Sprachen
   credentials: Nachweise
-  funded: Gefördert durch
-  certified: Zertifiziert durch
-  voluntary: Ehrenamtliche Tätigkeiten
-  business: Wirtschaftlicher Beitrag
-  social: Gesellschaftlicher Beitrag
   online: Lebenslauf online
-  always: Immer die aktuelle Fassung.
+  always: Immer die aktuelle Fassung dieses Lebenslaufs.
   experience: Berufserfahrung
   education: Ausbildung
   projects: Ausgewählte Projekte
@@ -42,7 +42,7 @@ labels:
 
 person:
   name: Leonardo Bornhäußer
-  headline: Technical Product Owner & Architekt · Venture Builder · KI in regulierten Umfeldern
+  headline: Technical Product Owner & Architekt · aus dem Design in die technische Lösung · KI in regulierten Umfeldern
   location: Berlin · remote
   email: leonardo@creativate.tech
   links:
@@ -51,35 +51,14 @@ person:
     - { label: ORCID,    url: "https://orcid.org/0009-0005-6464-5179" }
 
 summary: >-
-  Technischer Produktverantwortlicher und Architekt — Systementwurf,
-  Technologieentscheidungen und die Führung der Teams, die liefern.
-  Schwerpunkt: Innovation und Produkt bauen und beides dann skalieren. Welche
-  Rolle das Haus dafür vorsieht, ist zweitrangig — technischer PO, Architekt,
-  Tech Lead oder PMO. Zehn Jahre Softwareprojekte, vier davon tief in
-  angewandter KI. Ich schneide Anforderungen, priorisiere sie, führe agile
-  Teams durch Planung und Reviews und entscheide Architektur und Technologie:
-  von Microservices und CI/CD bis Cloud und On-Premise. Code lese, prüfe und
-  steuere ich täglich in Python und TypeScript — der Großteil des Tippens ist
-  agentisches („Vibe") Coding unter meinem Review, nicht mein eigener
-  Tastenanschlag. Produktentscheidungen werden gemessen, nicht geglaubt; das
-  ist die datengetriebene Seite der Rolle. Regulierte Umfelder kenne ich von
-  innen: Sparkassen-Finanzgruppe, öffentliche Hand, C-Level-Arbeit mit
-  börsennotierten Finanz- und Gesundheitskonzernen. Als Mitgründer eines
-  Company Builders habe ich internationale, mehrsprachige Teams von rund 100
-  Personen aufgebaut und geführt. Das Unternehmen um das Produkt herum baue ich
-  so selbstverständlich wie das Produkt: acht Gründungen, ~3 Mio. € eingeworben,
-  ein Exit vollzogen.
-
-strengths:
-  - { name: Produktverantwortung & Delivery,   level: 95 }
-  - { name: "Architektur & Systementwurf",     level: 90 }
-  - { name: Teamführung & Skalierung,          level: 90 }
-  - { name: "Angewandte KI & Agenten",       level: 90 }
-  - { name: "Venture Building & Finanzierung", level: 85 }
-  - { name: "Datenanalyse & Experimentdesign", level: 70 }
-  # Bewusst die Hälfte: ich lese, prüfe und steuere Code täglich und entscheide
-  # die Architektur drumherum — geschrieben wird der Großteil nicht von mir.
-  - { name: Eigene Entwicklungsarbeit,         level: 50 }
+  Ich komme aus dem Design und bin in die technische Lösung gegangen. Das ist
+  der Sweet Spot: das Problem der Nutzerseite wirklich verstehen, den
+  Lösungsraum dafür öffnen — und ihn wieder schließen, bis ein Entwurf übrig
+  bleibt, der im Budget baubar ist. Die Umsetzung leite ich dann selbst:
+  Architektur, Technologieentscheidungen und die Teams, die liefern.
+  Zunehmend datengetrieben, weil Produktentscheidungen gemessen werden und
+  nicht geglaubt. Zehn Jahre Softwareprojekte, vier davon tief in angewandter
+  KI, Schwerpunkt regulierte Umfelder.
 
 map:
   note: "Geführte Teams und Delivery: Europa · Subsahara-Afrika · Südasien"
@@ -97,13 +76,24 @@ kpis:
   - { figure: "BSFZ 2026", label: "F&E-zertifiziert (Forschungszulage)" }
 
 experience:
+  - title: Weiterbildung Data Science & KI (Vollzeit)
+    company: WBS Coding School
+    period: Okt 2026 – heute
+    location: Berlin · remote
+    summary: >-
+      Die datengetriebene Seite der Produktverantwortung systematisch
+      nachgezogen: Python, SQL, Machine Learning, Datenpipelines. Jedes Kapitel
+      als eigenes öffentliches Repo, der Befund steht vorn.
+    bullets:
+      - "Sieben öffentliche Repos: Preisstrategie, SQL-Analyse eines Marktplatzes, Empfehlungen per kNN und Clustering, Hauspreise per Regression gegen Klassifikation (F1 0,843 gegen 0,813, p = 0,0098)"
+      - "Datenpipeline in der Cloud gebaut und betrieben: drei Quellen, Cloud Functions, Cloud SQL, täglicher Lauf — samt der Fehlerklasse, die „200 OK\" meldet und trotzdem nichts schreibt"
+
   - title: Technical Product Owner & Gründer
     company: Creativate Technologies GmbH
     period: Apr 2024 – heute
     location: Berlin · remote · international verteiltes, mehrsprachiges Team
     summary: >-
-      Seit 10/2026 in Vollzeit-Weiterbildung (Data Science); diese Rolle auf
-      5–10 Stunden pro Woche reduziert — in Vollzeit verfügbar. Technische
+      Technische
       Produktverantwortung für KI-Software von der Anforderung bis zum Betrieb.
       Schwerpunkt öffentliche Hand: EU-souveräne, on-premise-fähige KI- und
       Agentensysteme, gemeinsam mit Beratungshäusern — als Alternative zu
@@ -125,7 +115,7 @@ experience:
       gesamte Portfolio verantwortet.
     bullets:
       - Von 2 Gründern auf ~100 Personen in Europa, Afrika und Südasien skaliert; 6 GmbHs und 2 Ltds
-      - Delivery-Modell etabliert — Anforderungen, Abnahme und Eskalation in Deutschland, Umsetzung durch internationale Teams; Design, Frontend, Backend und Security über OKRs und KPIs geführt
+      - "Delivery-Modell etabliert: Anforderungen, Abnahme und Eskalation in Deutschland, Umsetzung durch internationale Teams — geführt über OKRs und KPIs"
       - Inkubator-Portfolio bis zu den ersten zahlenden Kunden geführt; Ventures finanziert und teils veräußert
       - "Politische Vorarbeit für das Modell: 2023 Gespräche mit Mitgliedern des Deutschen Bundestages über Technologiepartnerschaften mit Subsahara-Afrika"
 
@@ -149,26 +139,49 @@ experience:
     summary: Beratung zu Architektur, Technologie und organisationaler Transformation; Modernisierung von Technologie-Stacks.
 
 skills:
+  # Nach Stärke geordnet, von oben nach unten — das ist die Aussage, nicht eine
+  # Prozentzahl. Die eingefärbten Begriffe tragen die Gruppe, und darunter steht
+  # die Stelle in dieser Laufbahn, an der sie belegt ist. Eine Kompetenz ohne
+  # Fundstelle ist eine Behauptung.
   - group: Produkt & Delivery
+    proof: Karla/DSGV · c:node · Camsol-Portfolio
     core:  [Anforderungen & Priorisierung, Roadmaps, Stakeholder & C-Level]
     items: [Backlog Refinement, Planning & Reviews, Scrum / Kanban,
-            OKRs & KPIs, PMO, Förderprojekte, Konsortien, Nearshore-Delivery]
-  - group: Architektur, Cloud & Daten
+            OKRs & KPIs, PMO, Förderprojekte]
+  - group: Entwurf & Nutzerseite
+    proof: UX/UI-Bootcamp · Produktdesigner Karla · Proxy PO für 3 Sparkassen
+    core:  [Nutzerforschung, Anforderungsaufnahme, Prototyping]
+    items: [Journeys & Flows, Wireframes, Design-System, Figma,
+            Informationsarchitektur]
+  - group: Architektur, Cloud & Betrieb
+    proof: c:node-Serviceplattform · On-Premise-PoC Stadtverwaltung
     core:  [Microservices, Kubernetes, AWS]
     items: [REST / OpenAPI, Event-driven, Docker, CI/CD, Azure · GCP · Hetzner,
-            On-Premise · air-gapped, PostgreSQL · pgvector, Graph-DB,
-            Observability, Java / Spring (beratend)]
-  - group: KI, Agenten & Daten
+            On-Premise · air-gapped, PostgreSQL · pgvector, Graph-DB]
+  - group: KI & Agenten
+    proof: Wissensgraph-Plattform · Betriebsmodell · 2 Veröffentlichungen mit DOI
     core:  ["Agentisches · „Vibe\"-Coding", Wissensgraphen · GraphRAG, Evals & Test-Gates]
     items: [Anthropic · OpenAI · Gemini, Ollama on-premise, MCP,
-            Routing & Kosten, Bestätigungs-Gates, Provenienz,
-            Experimentdesign, Python · SQL]
+            Routing & Kosten, Bestätigungs-Gates, Provenienz]
+  - group: Teamführung & Skalierung
+    proof: Camsol — von 2 auf ~100 Personen über drei Kontinente
+    core:  [Teamaufbau, Delivery-Modelle, Nearshore & Offshore]
+    items: [Einstellung & Einarbeitung, Eskalation, Vorstandsreporting]
+  - group: Daten & Analyse
+    proof: Weiterbildung Data Science · Cloud-Pipeline auf GCP · 7 Repos
+    core:  [Python · SQL, Experimentdesign, Modellbewertung]
+    items: [pandas · scikit-learn, Regression & Klassifikation,
+            Clustering · kNN, Signifikanztests, ETL-Pipelines]
+  - group: Venture Building & Finanzierung
+    late: true
+    proof: 8 Gründungen · ~3 Mio. € eingeworben · 1 Exit vollzogen
+    core:  [Förderanträge, Pre-Seed & Seed, Portfoliosteuerung]
+    items: [Konsortien, Beteiligungen, Exit]
   - group: Regulierte Umfelder
+    late: true
+    proof: Sparkassen-Finanzgruppe · öffentliche Hand · C-Level börsennotiert
     core:  [EU AI Act, DSGVO, Deutschland-Stack · FITKO]
-    items: [Sparkassen-Finanzgruppe, Börsennotierte (C-Level), Öffentliche Hand,
-            Kommunaler On-Prem-PoC, EU-souveräne KI, Informationssicherheit,
-            BSI-Grundschutz]
-
+    items: [Kommunaler On-Prem-PoC, EU-souveräne KI, BSI-Grundschutz]
 projects:
   - title: "Neurosymbolische Reasoning-Schicht — neuronal vorschlagen, symbolisch prüfen"
     featured: true
@@ -248,20 +261,23 @@ education:
     period: ≈ 90 ECTS · Ø 1,7
     company: BSP Business School Berlin · Universität Greifswald
   - title: Zertifikate und Programme
-    period: 2020 – 2025
-    company: OpenExO · Ironhack · Futury
-    note: Certified ExO Consultant; UX/UI-Design-Bootcamp; Accelerator-Programm
+    period: 2020 – 2026
+    company: OpenExO · Ironhack · Futury · WBS Coding School
+    note: >-
+      Certified ExO Consultant; UX/UI-Design-Bootcamp; Accelerator-Programm;
+      Data Science mit Python und SQL (läuft)
 
 languages:
-  - { name: Deutsch,     level: Muttersprache,            bar: 100 }
-  - { name: Englisch,    level: "C2 · verhandlungssicher", bar: 95 }
-  - { name: Spanisch,    level: Konversation,             bar: 55 }
-  - { name: Italienisch, level: Grundkenntnisse,          bar: 38 }
-  - { name: Russisch,    level: Anfänger,                 bar: 22 }
+  - { name: Deutsch,    level: Muttersprache }
+  - { name: Englisch,   level: C2 · verhandlungssicher }
+  - { name: Spanisch,   level: Konversation }
+  - { name: Italienisch, level: Grundkenntnisse }
+  - { name: Russisch,   level: Anfänger }
 
 availability:
   - In Vollzeit verfügbar
   - Berlin oder remote
+  - Creativate parallel, 5–10 Std./Woche
 
 publications:
   - title: grounded-ai-evals — vierschichtiges Verfahren zur Bewertung belegender KI
@@ -270,3 +286,31 @@ publications:
   - title: Governed graph growth — einen fortlaufend befüllten Graphen verlässlich halten
     note: Technische Notiz, CC BY 4.0
     doi: 10.5281/zenodo.24099664
+
+# Jedes Zeichen mit dem Satz, der sagt, was dahintersteht — ein Logo ohne
+# Begründung ist Dekoration.
+credentials:
+  - label: Gefördert durch
+    logo: bmftr
+    alt: Bundesministerium für Forschung, Technologie und Raumfahrt
+    height: 52
+    note: "Geförderte F&E: Konsortialrunden, Roadmap gegen Förderziele, ~2,5 Mio. € koordiniert."
+  - label: Zertifiziert durch
+    logo: bsfz-siegel
+    alt: BSFZ — Bescheinigung nach dem Forschungszulagengesetz
+    height: 52
+    layout: pair
+    note: "Bescheinigung nach dem Forschungszulagengesetz (FZulG), Bescheid 08/2026."
+  - label: Mitgliedschaften
+    layout: row
+    marks:
+      - { logo: ki-bundesverband, alt: KI Bundesverband, height: 21 }
+      - { logo: ki-park, alt: KI Park e.V., height: 19, text: KI Park e.V. }
+    # TODO (Leo): Arbeitsgruppen und Themen ergänzen, dann wird aus der
+    # Mitgliedschaft ein Beitrag.
+    note: "KI Bundesverband und KI Park e. V. — souveräne KI und EU AI Act."
+  - label: Ehrenamt
+    logo: rotaract
+    alt: Rotaract Club Berlin International
+    height: 24
+    note: "Gründungsvizepräsident Rotaract Club Berlin International — Clubaufbau, soziale Projekte."
