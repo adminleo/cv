@@ -5,12 +5,17 @@
 # page is the client's call, not mine — so they appear here by sector and size.
 
 labels:
-  funded_note: "Publicly funded R&D, ~€2.5 M coordinated"
-  certified_note: "Certificate under the German Research Allowance Act (FZulG), 2026"
+  # No scale and no bar: the order is the claim, and every line names the place
+  # where it is backed up.
+  order_note: "Ordered by strength, each with its source."
+  proof: "Evidenced in"
+  skills_note: >-
+    Hands-on engineering: I read, review and direct — the typing is agentic,
+    under my review.
 
 person:
   name: Leonardo Bornhäußer
-  headline: Technical Product Owner & Architect · Venture builder · AI in regulated environments
+  headline: Technical Product Owner & Architect · from design into the technical solution · AI in regulated environments
   location: Berlin · remote
   email: leonardo@creativate.tech
   links:
@@ -19,39 +24,14 @@ person:
     - { label: ORCID,    url: "https://orcid.org/0009-0005-6464-5179" }
 
 summary: >-
-  Technical product owner and architect who covers the whole range cleanly —
-  system design, the technology decisions, and the leadership of the teams that
-  ship — with the focus on building innovation and product and then scaling
-  both. Equally at home as technical PO, architect, tech lead or PMO. Ten years
-  in software projects, four of them deep in applied AI. I analyse and
-  prioritise requirements, guide agile teams through planning and reviews, and
-  decide architecture and technology from microservices and CI/CD to cloud and
-  on-premise. Code I read, review and direct daily in Python and TypeScript —
-  most of the typing is agentic ("vibe") coding under my review rather than my
-  own keystrokes. Product decisions are measured rather than believed, which is
-  the data-driven side of the role. Regulated environments from the inside: the
-  German savings banks group, public administration, C-level work with listed
-  financial and healthcare groups. As co-founder of a company builder I built
-  and led international, multilingual teams of roughly 100 people. I build the
-  venture around the product as readily as the product: eight companies
-  founded, ~€3 M raised, one exit completed.
+  I came out of design and went into the technical solution. That is the sweet
+  spot: understand the problem on the user's side, open the solution space for
+  it — then close it again until what is left is a design that can be built
+  within the budget. I then lead that build myself: architecture, technology
+  decisions, and the teams that ship. Increasingly data-driven, because product
+  decisions are measured rather than believed. Ten years in software projects,
+  four of them deep in applied AI, with a focus on regulated environments.
 
-strengths:
-  - { name: Product ownership & delivery,     level: 95 }
-  - { name: "Architecture & system design",   level: 90 }
-  - { name: Team leadership & scaling,        level: 90 }
-  - { name: "Applied AI, agents & LLM orchestration", level: 90 }
-  - { name: "Venture building & funding",     level: 85 }
-  - { name: "Data analysis & experiment design", level: 70 }
-  # Deliberately half. I read, review and direct code every day and decide the
-  # architecture around it; I am not the one writing the bulk of it, and a bar
-  # at 90 here would be the one line on the page a technical interview could
-  # disprove in five minutes.
-  - { name: Hands-on engineering,            level: 50 }
-
-# Plate carrée, so a pin is just its longitude and latitude. Regions rather
-# than street addresses: the teams were distributed, and a pin on a capital
-# would claim a precision that was never there.
 map:
   note: "Teams and delivery I have led: Europe · sub-Saharan Africa · South Asia"
   pins:
@@ -68,23 +48,34 @@ kpis:
   - { figure: "1 M+",      label: "lines of code since 01/2026, built agentically" }
   - { figure: "~€3 M",     label: "funding and financing raised" }
   - { figure: "~100",      label: "people led internationally" }
-  - { figure: "BSFZ 2026", label: "R&D certified (German research allowance)" }
+  - { figure: "BSFZ 2026", label: "R&D certified: neurosymbolic AI" }
 
 experience:
+  - title: Data Science & AI programme (full time)
+    company: WBS Coding School
+    period: Oct 2026 – present
+    location: Berlin · remote
+    summary: >-
+      Catching up the data-driven side of product ownership systematically:
+      Python, SQL, machine learning, data pipelines. Every chapter is its own
+      public repository, and the finding leads.
+    bullets:
+      - "Seven public repositories: pricing strategy, SQL analysis of a marketplace, recommendations via kNN and clustering, house prices by regression against classification (F1 0.843 vs 0.813, p = 0.0098)"
+      - "Built and operated a data pipeline in the cloud: three sources, Cloud Functions, Cloud SQL, a daily run — including the class of failure that reports \"200 OK\" and writes nothing"
+
   - title: Technical Product Owner & Founder
     company: Creativate Technologies GmbH
     period: Apr 2024 – present
     location: Berlin · remote · internationally distributed, multilingual team
     summary: >-
-      Since 10/2026 in full-time further education (data science); this role
-      reduced to 5–10 hours a week — available full time. Technical product
+      Technical product
       ownership for AI software from requirement to operations. Public-sector
       focus: EU-sovereign, on-premise-capable AI and agent systems, built with
       consultancies as an alternative to third-country providers.
     bullets:
       - Built a knowledge-graph decision-intelligence platform from the first line of code to a productive on-premise proof of concept with a city administration and to enterprise tenants; in 2026 replaced the monolith with a service platform including dedicated identity (OIDC) and billing services
       - Introduced an AI-enabled engineering operating model — ticket as specification, agents with MCP access, human review and tests, a confirmation gate before irreversible actions, AI consumption tracked per project and role
-      - "Product management in publicly funded R&D: consortium rounds, roadmap steered against funding goals, ~€2.5 M funding volume coordinated; lead of a BSFZ-certified R&D project on the German Deutschland-Stack and FITKO standards (XÖV, FIM/LeiKa, NOOTS)"
+      - "Product management in publicly funded R&D: consortium rounds, roadmap steered against funding goals, ~€2.5 M funding volume coordinated; lead of the BSFZ-certified R&D project on neurosymbolic, evidence-bound AI, applied to the German Deutschland-Stack and FITKO standards (XÖV, FIM/LeiKa, NOOTS)"
       - "Regulated environments: AI architecture and business value at C-level with a stock-exchange group, a listed commercial-property bank and a DAX-listed healthcare group"
 
   - title: Head of Operations & Co-Founder
@@ -97,7 +88,7 @@ experience:
       partner. Owned operations, delivery and roadmaps across the portfolio.
     bullets:
       - Scaled from 2 founders to ~100 people across Europe, Africa and South Asia; built 6 GmbHs and 2 Ltds
-      - Established the delivery model — requirements, acceptance and escalation in Germany, execution by international teams; led design, frontend, backend and security via OKRs and project KPIs
+      - "Established the delivery model: requirements, acceptance and escalation in Germany, execution by international teams — led via OKRs and project KPIs"
       - Took the incubator portfolio to first paying customers; financed and partly exited ventures
       - "Political groundwork for the model: 2023 talks with members of the German Bundestag on tech partnerships with sub-Saharan Africa"
 
@@ -107,11 +98,10 @@ experience:
     location: Greifswald · Java-centric enterprise finance environment
     summary: >-
       Beyond-banking venture of the German savings banks group, mandated by the
-      DSGV: took the platform from concept to roll-out, holding business units,
-      engineering and the executive board together in a heavily regulated
-      environment.
+      DSGV: platform from concept to roll-out, holding business units,
+      engineering and the board together in a heavily regulated environment.
     bullets:
-      - Designed and delivered a headless CMS and a multi-vendor commerce system, with interfaces to the group's Java-based core systems
+      - Delivered a headless CMS and a multi-vendor commerce system, with interfaces to the group's Java-based core systems
       - "Proxy product owner for three shareholder savings banks: consolidated and prioritised requirements, prepared committee decisions, reported to the executive board"
       - "Pitched jointly with the board to the German Savings Banks Association: €500,000 in funding secured"
 
@@ -122,42 +112,58 @@ experience:
     summary: Consulting on architecture, technology and organisational transformation; modernisation of technology stacks.
 
 skills:
-  # Sixty chips is a word cloud: everything is there and nothing stands out, so
-  # the eye slides off. Two changes fix that without losing substance — near
-  # synonyms are merged into one chip ("Sprint planning & reviews" was three),
-  # and each group names the two or three that actually carry it. Those are
-  # tinted; the rest are context. A reader who scans only the tinted ones gets
-  # the right twelve words about me.
+  # Ordered by strength, top to bottom — that is the claim, not a percentage.
+  # The tinted terms carry each group, and underneath sits the place in this
+  # career where the group is evidenced. A competence without a source is an
+  # assertion.
   - group: Product ownership & delivery
+    proof: Karla/DSGV · c:node · Camsol portfolio
     core:  [Requirements & prioritisation, Roadmaps, Stakeholder & C-level]
     items: [Backlog refinement, Sprint planning & reviews, Scrum / Kanban,
-            OKRs & KPIs, PMO, Funded & consortium projects, Nearshore delivery]
-  - group: Architecture, cloud & data
+            OKRs & KPIs, PMO, Funded projects]
+  - group: Design & the user side
+    proof: UX/UI bootcamp · product designer at Karla · proxy PO for 3 banks
+    core:  [User research, Requirements elicitation, Prototyping]
+    items: [Journeys & flows, Wireframes, Design systems, Figma,
+            Information architecture]
+  - group: Architecture, cloud & operations
+    proof: c:node service platform · on-premise PoC with a city administration
     core:  [Microservices, Kubernetes, AWS]
     items: [REST / OpenAPI, Event-driven, Docker, CI/CD, Azure · GCP · Hetzner,
-            On-premise · air-gapped, PostgreSQL · pgvector, Graph DB,
-            Observability, Java / Spring (advisory)]
-  - group: AI, agents & data
+            On-premise · air-gapped, PostgreSQL · pgvector, Graph DB]
+  - group: AI & agents
+    proof: knowledge-graph platform · operating model · 2 publications with DOI
     core:  ["Agentic · \"vibe\" coding", Knowledge graphs · GraphRAG, Evals & test gates]
     items: [Anthropic · OpenAI · Gemini, Ollama on-premise, MCP,
-            Model routing & cost control, Confirmation gates, Provenance,
-            Experiment design, Python · SQL]
-  - group: Regulated environments & compliance
+            Model routing & cost control, Confirmation gates, Provenance]
+  - group: Team leadership & scaling
+    proof: Camsol — from 2 to ~100 people across three continents
+    core:  [Team building, Delivery models, Nearshore & offshore]
+    items: [Hiring & onboarding, Escalation, Board reporting]
+  - group: Data & analysis
+    proof: data science programme · cloud pipeline on GCP · 7 repositories
+    core:  [Python · SQL, Experiment design, Model evaluation]
+    items: [pandas · scikit-learn, Regression & classification,
+            Clustering · kNN, Significance testing, ETL pipelines]
+  - group: Venture building & funding
+    late: true
+    proof: 8 companies founded · ~€3 M raised · 1 exit completed
+    core:  [Grant applications, Pre-seed & seed, Portfolio steering]
+    items: [Consortia, Shareholdings, Exit]
+  - group: Regulated environments
+    late: true
+    proof: savings banks group · public sector · C-level at listed groups
     core:  [EU AI Act, GDPR, Deutschland-Stack · FITKO]
-    items: [Savings banks group, Listed groups (C-level), Public sector,
-            City administration PoC, EU-sovereign AI, Information security,
-            BSI baseline protection]
-
+    items: [City administration PoC, EU-sovereign AI, BSI baseline protection]
 projects:
   - title: "Neurosymbolic reasoning layer — propose neurally, verify symbolically"
     featured: true
-    period: 2026 – present · founder, architect & lead · publicly funded R&D
-    tech: Python · knowledge graph · OWL/SHACL-style constraints · GraphRAG · open models · automated test suite
+    period: 2026 – present · founder, architect & lead · BSFZ-certified R&D
+    tech: Python · knowledge graph · OWL/SHACL constraints · GraphRAG · open models · test suite
     summary: >-
       Model output bound claim by claim to a grounded graph: supported or open,
       never guessed. Decomposition, check, verdict — with a citation path that runs
-      deterministically, without a model. Grounded on official registers and
-      standards, refreshed through source adapters.
+      deterministically, without a model. Grounded on official registers.
   - title: "AI application and funding assistant for the public sector"
     period: 2026 – present · founder & lead
     tech: Python · Next.js/TypeScript · Java 21 / Spring Boot 3 · PostgreSQL · Docker · GitHub Actions · AWS
@@ -169,7 +175,6 @@ projects:
       Traceability and data sovereignty as design constraints.
 
   - title: "AI-enabled engineering operating model"
-    featured: true
     period: 2024 – present · owner · over 1 million lines of code since 01/2026
     tech: Agentic coding · Anthropic/OpenAI/Gemini APIs · Ollama on-premise · MCP · GitHub Actions · ADRs · offline test gates
     summary: >-
@@ -192,14 +197,12 @@ projects:
   - title: "Knowledge-graph decision intelligence — open-core platform"
     featured: true
     period: 2024 – present · founder, architect & lead
-    tech: Next.js/TypeScript · Python/FastAPI microservices · PostgreSQL/pgvector · graph DB · GPU worker · Docker · Kubernetes/Terraform · AGPL-3.0 + commercial licence
+    tech: Next.js/TypeScript · Python/FastAPI · PostgreSQL/pgvector · graph DB · GPU worker · Kubernetes · AGPL-3.0 + commercial licence
     summary: >-
       Architecture, product ownership and delivery from the first line of code
       to paying tenants: language models bound to a verifiable knowledge store,
       auditable, cloud or fully on-premise. In 2026 I replaced the monolith with
-      a service platform carrying its own identity and billing. Open core — a
-      tenant is configuration, while grounding, isolation, provenance and the
-      confirmation gate stay in the core.
+      a service platform carrying its own identity and billing.
   - title: "Breast-cancer early detection — native mobile and web"
     period: 2023 – 2025 · head of operations / venture lead
     tech: Native iOS/Android · web · MongoDB · AI companion · ultrasound analysis (BI-RADS)
@@ -223,31 +226,27 @@ education:
     note: no degree awarded
     period: ≈ 90 ECTS · GPA 1.7 (German scale)
     company: BSP Business School Berlin · University of Greifswald
-  - title: Certificates and programmes
-    period: 2020 – 2025
-    company: OpenExO · Ironhack · Futury
-    note: Certified ExO Consultant; UX/UI design bootcamp; accelerator programme
 
 languages:
-  # Leo rates the last three on his own 1-5 scale, 1 being strongest. Written
-  # here as plain words rather than invented CEFR grades: a CV that claims B1
-  # Spanish invites an interviewer to try it, and the claim has to hold.
-  # `bar` is how much of the track fills; it is the same self-assessment.
-  - { name: German,  level: native,                bar: 100 }
-  - { name: English, level: "C2 · business-fluent", bar: 95 }
-  - { name: Spanish, level: conversational,        bar: 55 }
-  - { name: Italian, level: basic,                 bar: 38 }
-  - { name: Russian, level: beginner,                bar: 22 }
+  # Plain words rather than invented CEFR grades for the last three: a CV that
+  # claims B1 Spanish invites an interviewer to try it, and the claim has to
+  # hold.
+  - { name: German,  level: native }
+  - { name: English, level: "C2 · business-fluent" }
+  - { name: Spanish, level: conversational }
+  - { name: Italian, level: basic }
+  - { name: Russian, level: beginner }
 
 availability:
   - Available full time
   - Berlin or remote
+  - Creativate parallel, 5–10 h/week
 
 publications:
-  - title: grounded-ai-evals — a four-layer method for evaluating AI that answers with evidence
+  - title: grounded-ai-evals — a four-layer method for evaluating AI that cites its sources
     note: Library and release gate, Apache-2.0
     doi: 10.5281/zenodo.24100702
-  - title: Governed graph growth — keeping a continuously ingested knowledge graph trustworthy
+  - title: Governed graph growth — keeping a continuously ingested graph trustworthy
     note: Technical note, CC BY 4.0
     doi: 10.5281/zenodo.24099664
 
@@ -256,3 +255,67 @@ research: >-
   partners, with practice transfer through a public-sector consultancy;
   German research allowance approved (BSFZ, 2026); member of the German AI
   Association (KI Bundesverband) since 2026.
+
+# Every mark with the sentence that says what is behind it — a logo without a
+# reason is decoration.
+credentials:
+  - label: Funded by
+    logo: bmftr
+    alt: German Federal Ministry of Research, Technology and Space
+    height: 52
+    note: "Funded R&D on evidence-bound AI: consortium rounds, roadmap against funding goals, ~€2.5 M coordinated."
+  - label: Certified by
+    logo: bsfz-siegel
+    alt: BSFZ — certificate under the German Research Allowance Act
+    height: 52
+    layout: pair
+    note: "German research allowance (FZulG), granted 08/2026, for the research into neurosymbolic, evidence-bound AI."
+  - label: Memberships
+    layout: row
+    marks:
+      - { logo: ki-bundesverband, alt: German AI Association, height: 21 }
+      - { logo: ki-park, alt: KI Park e.V., height: 19, text: KI Park e.V. }
+    note: "Active in three working groups — see Engagement."
+  - label: Voluntary work
+    logo: rotaract
+    alt: Rotaract Club Berlin International
+    height: 24
+    note: "Founding vice-president — built the club, social projects."
+
+# A certification that stands there as a name says nothing. Each line says what
+# is behind it and where it can be read up.
+certificates:
+  - name: Certified ExO Consultant
+    body: OpenExO
+    url: "https://openexo.com"
+    note: >-
+      Framework for exponential organisation design: name the levers, make
+      progress measurable.
+  - name: UX/UI design bootcamp
+    body: Ironhack
+    url: "https://www.ironhack.com"
+    note: >-
+      User research, wireframes, prototyping, design systems — the design side
+      of my work.
+  - name: Data science (in progress)
+    body: WBS Coding School
+    url: "https://www.wbscodingschool.com"
+    note: >-
+      Python, SQL, machine learning, data pipelines — every chapter a public
+      repo.
+  - name: Accelerator programme
+    body: Futury
+    url: "https://futury.io"
+    note: Validation, business model and pitch for early ventures.
+
+# A logo in the sidebar says "member". This says what I do there.
+engagement:
+  - name: KI Bundesverband (German AI Association) · KI Park e. V.
+    role: Member
+    url: "https://ki-verband.de"
+    note: >-
+      Working groups on knowledge graphs, on running AI locally and on AI in
+      education — the same three questions my products hang on.
+  - name: Rotaract Club Berlin International
+    role: Founding vice-president
+    note: Built the club, board work, social projects.

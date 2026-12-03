@@ -68,11 +68,11 @@ body{margin:0;background:var(--desk);color:var(--ink);
 .contact a:hover{color:var(--accent)}
 
 h2{display:flex;align-items:center;gap:.38rem;
-  margin:1.4rem 0 .6rem;font-size:.82rem;font-weight:700;letter-spacing:.09em;
+  margin:.92rem 0 .42rem;font-size:.82rem;font-weight:700;letter-spacing:.09em;
   text-transform:uppercase;color:var(--accent)}
 h2 svg{width:13px;height:13px;flex:0 0 auto;stroke-width:2.1}
 /* Two of these are small marks beside a short word and were disappearing
-   next to the logos and bars underneath them. */
+   next to the logos underneath them. */
 h2.lg svg{width:18px;height:18px;stroke-width:1.9}
 h3.lbl{margin:.75rem 0 .25rem;font-size:.78rem;letter-spacing:.06em;color:var(--sub)}
 /* One step quieter than the label above it: these sort the marks, they do not
@@ -82,7 +82,7 @@ h3.lbl{margin:.75rem 0 .25rem;font-size:.78rem;letter-spacing:.06em;color:var(--
 .sub:first-of-type{margin-top:.3rem}
 h3.lbl:first-of-type{margin-top:.35rem}
 .side h2:first-of-type{margin-top:0}
-h3{margin:.95rem 0 .3rem;font-size:.7rem;font-weight:700;letter-spacing:.07em;
+h3{margin:.7rem 0 .26rem;font-size:.7rem;font-weight:700;letter-spacing:.07em;
   text-transform:uppercase;color:var(--sub)}
 .side ul{margin:0;padding-left:.85rem}
 .side li{font-size:.79rem;color:var(--ink);margin:.16rem 0}
@@ -91,18 +91,24 @@ h3{margin:.95rem 0 .3rem;font-size:.7rem;font-weight:700;letter-spacing:.07em;
    one field of competence rather than a ranked list, which they never were. */
 .chips{display:flex;flex-wrap:wrap;gap:.17rem .2rem;margin:.1rem 0 .08rem}
 
-/* Bars. The figure is never printed — a number invites an argument about
-   whether it should be 85 or 90, which is not the point. The point is the
-   shape of the column: where the weight sits between hands-on and leading. */
-.bar{margin:.4rem 0}
-.bar-n{display:flex;justify-content:space-between;align-items:baseline;gap:.4rem;
-  font-size:.76rem;color:var(--ink);line-height:1.3}
-.bar-s{font-size:.66rem;color:var(--muted);white-space:nowrap;letter-spacing:.02em}
-.unit{margin:.45rem 0 0;font-size:.68rem;color:var(--muted);line-height:1.35}
-.bar-t{height:4px;border-radius:2px;background:var(--track);margin-top:.22rem;
+/* Strengths as a ranked list. A bar on a self-assessment says "90 %" of
+   nothing measurable and invites an argument about whether it should be 85;
+   worse, it claims a precision nobody audited. The order carries the same
+   information honestly, and the line underneath names where the claim can be
+   checked — which a bar could never do. */
+.rank{margin:.42rem 0;padding-left:.72rem;position:relative}
+.rank::before{content:"";position:absolute;left:0;top:.42em;width:3px;height:3px;
+  border-radius:50%;background:var(--accent);
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
-.bar-f{height:4px;border-radius:2px;background:var(--accent);
-  -webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rank-n{font-size:.78rem;color:var(--ink);line-height:1.3;font-weight:600}
+.rank-p{font-size:.67rem;color:var(--muted);line-height:1.35;margin-top:.04rem}
+.note-sm{margin:.4rem 0 0;font-size:.67rem;color:var(--muted);line-height:1.35}
+/* The same device one level down: a cluster of chips, then the place it comes
+   from. Without it the chips are a word cloud anybody could type. */
+.proof{margin:.12rem 0 .1rem;font-size:.66rem;color:var(--muted);line-height:1.35}
+.lang{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem;
+  font-size:.78rem;color:var(--ink);line-height:1.4;margin:.2rem 0}
+.lang span{font-size:.69rem;color:var(--muted);white-space:nowrap}
 
 .world{display:block;width:100%;height:auto;margin:.1rem 0 .35rem;
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
@@ -114,8 +120,6 @@ h3{margin:.95rem 0 .3rem;font-size:.7rem;font-weight:700;letter-spacing:.07em;
    line under it does, and it is the part a reader can check. */
 .mark-note{margin:.3rem 0 0;font-size:.68rem;color:var(--note,var(--muted));line-height:1.4}
 .avail{margin:.1rem 0 0;font-size:.79rem;color:var(--ink);line-height:1.45}
-.qr{display:block;width:31mm;height:31mm;margin:.2rem 0 .3rem;fill:var(--ink);
-  -webkit-print-color-adjust:exact;print-color-adjust:exact}
 
 h1{margin:0;font-size:2.25rem;line-height:1.08;letter-spacing:-.02em;
   font-weight:750;color:var(--accent)}
@@ -148,7 +152,7 @@ h1{margin:0;font-size:2.25rem;line-height:1.08;letter-spacing:-.02em;
   border:1.5px solid var(--accent);box-sizing:border-box;
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 
-.role{position:relative;margin:0 0 1.02rem;page-break-inside:avoid}
+.role{position:relative;margin:0 0 .88rem;page-break-inside:avoid}
 .role:last-child{margin-bottom:0}
 .role-head{display:flex;justify-content:space-between;gap:1.2rem;align-items:baseline}
 .role-title{font-weight:700;font-size:.9rem;letter-spacing:.02em;
@@ -156,31 +160,39 @@ h1{margin:0;font-size:2.25rem;line-height:1.08;letter-spacing:-.02em;
 .role-period{color:var(--muted);font-size:.78rem;white-space:nowrap}
 .role-meta{font-size:.86rem;font-weight:600;margin-top:.12rem}
 .role-loc{color:var(--muted);font-size:.78rem;margin-top:.08rem}
-.role-sum{margin:.38rem 0 0;font-size:.86rem;color:var(--ink)}
-.main ul{margin:.4rem 0 0;padding-left:1.05rem}
-.main li{margin:.17rem 0;font-size:.845rem;color:var(--ink)}
+.role-sum{margin:.34rem 0 0;font-size:.86rem;line-height:1.43;color:var(--ink)}
+.role.flat{margin-bottom:.46rem}
+.role.flat .role-sum{margin-top:.1rem;font-size:.8rem;color:var(--muted)}
+.role.flat .role-title a{color:inherit;text-decoration:none;border-bottom:1px solid var(--track)}
+.main ul{margin:.34rem 0 0;padding-left:1.05rem}
+.main li{margin:.14rem 0;font-size:.845rem;line-height:1.43;color:var(--ink)}
 
-.proj{margin:0 0 .8rem;page-break-inside:avoid}
+.proj{margin:0 0 .66rem;page-break-inside:avoid}
 .proj-title{font-weight:700;font-size:.97rem;letter-spacing:-.005em}
 .proj-period{color:var(--muted);font-size:.76rem;margin-top:.08rem}
 /* The tech list was the weakest information on the page wearing the strongest
    colour, written as one long chain of middle dots that nobody reads. Grey,
    and in pieces you can scan. */
 .proj-tech{display:flex;flex-wrap:wrap;gap:.2rem .22rem;margin-top:.26rem}
-.chip{font-size:.7rem;line-height:1.5;color:var(--chip-ink);background:var(--chip);
+.chip{font-size:.7rem;line-height:1.42;color:var(--chip-ink);background:var(--chip);
   border-radius:3px;padding:0 .3rem;
   -webkit-print-color-adjust:exact;print-color-adjust:exact}
 /* The two or three that carry each group. Tinted rather than bolder: weight
    alone disappears at this size, and a reader scanning only these should come
    away with the right twelve words. */
 .chip.core{background:var(--core);color:var(--core-ink);font-weight:600}
-.proj-sum{margin:.32rem 0 0;font-size:.865rem;color:var(--ink)}
+.proj-sum{margin:.28rem 0 0;font-size:.855rem;line-height:1.42;color:var(--ink)}
 .note{font-size:.84rem;color:var(--ink);margin:0}
 .marks{display:flex;flex-direction:column;align-items:flex-start;gap:.85rem;margin:.15rem 0 0}
 .marks.row{flex-direction:row;align-items:center;gap:.7rem;flex-wrap:wrap}
 /* The seal is round and small, the note beside it is three lines: side by side
    they make a block, stacked they make a white plate with a hole in it. */
 .marks.pair{flex-direction:row;align-items:center;gap:.55rem;flex-wrap:nowrap}
+/* A wide wordmark beside a sentence leaves the sentence no room, and nowrap
+   pushes it out of the column instead of breaking the line. Nothing in the
+   sidebar may be wider than the sidebar. */
+.marks,.marks *{max-width:100%}
+.mark{max-width:100%;height:auto}
 .marks.pair .mark-note{flex:1 1 0;margin:0}
 /* The marks are dark ink on transparency. On a dark sheet they disappear, and
    inverting them would wreck the seal's colours — so in dark mode they sit on
@@ -188,7 +200,7 @@ h1{margin:0;font-size:2.25rem;line-height:1.08;letter-spacing:-.02em;
 .marks{background:var(--plate);border-radius:5px;padding:var(--plate-pad,0)}
 .mark{display:block;width:auto;max-width:100%;object-fit:contain}
 .marks .txt{font-size:.78rem;color:var(--muted);font-weight:600}
-.pub{margin:0 0 .45rem}
+.pub{margin:0 0 .34rem}
 .pub-t{font-size:.85rem;font-weight:650}
 .pub-m{font-size:.76rem;color:var(--muted)}
 .inline-note{color:var(--muted);font-weight:400;font-size:.8rem;text-transform:none}
@@ -309,7 +321,7 @@ def _i(d):
 # One family, one weight, one grid — a heading with a logo-ish glyph beside it
 # reads as a badge, and a CV has no badges.
 SECTION = dict(
-    strengths=_i('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
+    skills_unused=_i('<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>'),
     skills=_i('<path d="M12 3 2 9l10 6 10-6z"/><path d="m2 15 10 6 10-6"/>'),
     map=_i('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>'
            '<path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/>'),
@@ -322,10 +334,12 @@ SECTION = dict(
     projects=_i('<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5'
                 'a2 2 0 0 1-2-2z"/>'),
     availability=_i('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>'),
-    qr=_i('<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>'
-          '<rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM19 19h2v2h-2z"/>'),
+    online=_i('<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/>'
+              '<path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18"/>'),
     publications=_i('<path d="M6 2h8l4 4v16H6z"/><path d="M14 2v5h4"/>'
                     '<path d="M9 13h6M9 17h6"/>'),
+    engagement=_i('<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/>'
+                  '<path d="M16 5.2a3.5 3.5 0 0 1 0 5.6"/><path d="M18 14.6a6.5 6.5 0 0 1 3.5 5.4"/>'),
 )
 
 ICONS = dict(
@@ -350,16 +364,14 @@ def logo(name: str, alt: str, h: int = 30) -> str:
 
 LABELS = dict(
     cv="CV", strengths="Strengths", skills="Skills",
-    unit="Self-assessment: how much of this I carry myself, not how much I have "
-         "read about it.",
-    steps=["lead", "strong", "working", "read & direct"],
+    order_note="Ordered by strength. Each line names where it is evidenced.",
+    proof="Evidenced in",
     map="Where the work was", languages="Languages", credentials="Credentials",
-    funded="Funded by", certified="Certified by", voluntary="Voluntary work",
-    funded_note="", certified_note="",
-    business="Business impact", social="Social impact",
     online="This CV, online", always="Always the current version.",
     availability="Availability",
-    experience="Experience", education="Education", projects="Selected projects",
+    experience="Experience", education="Education & certificates",
+    projects="Selected projects",
+    engagement="Engagement",
     rest="The rest, with code and findings:", publications="Publications",
     role="Technical Product Owner",
     generated="Generated from <code>cv.yaml</code>. Clients are described rather "
@@ -427,24 +439,38 @@ def e(x):
 # one means "expert" or "all of my week". These say which — how much of that
 # work I carry myself — and name the step in words, because a printed 85
 # invites an argument about whether it should be 90.
-def step(level: int, words) -> str:
-    if level >= 90:
-        return words[0]
-    if level >= 75:
-        return words[1]
-    if level >= 60:
-        return words[2]
-    return words[3]
+def langs(items):
+    """Languages as words. The grade is the whole claim; a track filled to 55 %
+    adds a decimal to a guess."""
+    return "".join(f'<div class="lang">{e(l["name"])}<span>{e(l["level"])}</span></div>'
+                   for l in items)
 
 
-def bars(items, unit="", words=None):
-    words = words or LABELS["steps"]
-    out = "".join(
-        f'<div class="bar"><div class="bar-n">{e(b["name"])}'
-        f'<span class="bar-s">{e(b.get("step") or step(int(b["level"]), words))}</span></div>'
-        f'<div class="bar-t"><div class="bar-f" style="width:{int(b["level"])}%"></div></div>'
-        f'</div>' for b in items)
-    return out + (f'<p class="unit">{e(unit)}</p>' if unit else "")
+def marks(cv, L):
+    """Every credential with the sentence that explains it.
+
+    A ministry logo and a seal tell a reader that something was funded and
+    certified, and nothing about what, by whom or when. The note does, and it
+    is the part that can be verified — so it comes from the data beside the
+    logo, not from a label shared by both editions.
+    """
+    out = []
+    for c in cv.get("credentials", []):
+        out.append(f'<h3 class="lbl">{e(c["label"])}</h3>')
+        if c.get("marks"):
+            imgs = "".join(logo(m["logo"], m["alt"], m.get("height", 24))
+                           or (f'<span class="txt">{e(m.get("text", m["alt"]))}</span>')
+                           for m in c["marks"])
+        else:
+            imgs = (logo(c["logo"], c["alt"], c.get("height", 24))
+                    or f'<span class="txt">{e(c.get("text", c["alt"]))}</span>')
+        cls = "marks" + (f' {c["layout"]}' if c.get("layout") else "")
+        note = f'<p class="mark-note">{e(c["note"])}</p>' if c.get("note") else ""
+        if c.get("layout") == "row":
+            out.append(f'<div class="{cls}">{imgs}</div>{note}')
+        else:
+            out.append(f'<div class="{cls}">{imgs}{note}</div>')
+    return "".join(out)
 
 
 def qr():
@@ -521,6 +547,16 @@ def project(p):
             f'<p class="proj-sum">{e(p["summary"])}</p></div>')
 
 
+def listing(x, right_key):
+    name = e(x["name"])
+    if x.get("url"):
+        name = f'<a href="{e(x["url"])}">{name}</a>'
+    return (f'<div class="role flat"><div class="role-head">'
+            f'<span class="role-title">{name}</span>'
+            f'<span class="role-period">{e(x.get(right_key, ""))}</span></div>'
+            f'<p class="role-sum">{e(x["note"])}</p></div>')
+
+
 def edu(x):
     note = f' <span class="inline-note">({e(x["note"])})</span>' if x.get("note") else ""
     return (f'<div class="role"><div class="role-head">'
@@ -538,14 +574,6 @@ def render(cv, nav=(), lang_code="en"):
     # A language is the one skill where the unit is not mine to invent: the
     # step is the CEFR grade itself, and native is the top of that scale. The
     # competence words used for the strengths would be nonsense here.
-    def lang(l):
-        grade, _, rest = l["level"].partition("·")
-        name = l["name"] + (f' · {rest.strip()}' if rest.strip() else "")
-        return dict(name=name, step=grade.strip(),
-                    level=l.get("bar", 100 if "native" in grade.lower() else 95))
-
-    lang_bars = [lang(l) for l in cv["languages"]]
-
     contact = [f'<li>{ICONS["pin"]}<span>{e(p["location"])}</span></li>',
                f'<li>{ICONS["mail"]}<a href="mailto:{e(p["email"])}">{e(p["email"])}</a></li>']
     contact += [f'<li>{ICONS["link"]}<a href="{e(l["url"])}">{e(l["label"])}</a></li>'
@@ -557,8 +585,19 @@ def render(cv, nav=(), lang_code="en"):
             chips = "".join(f'<span class="chip core">{e(i)}</span>'
                             for i in g.get("core", []))
             chips += "".join(f'<span class="chip">{e(i)}</span>' for i in g["items"])
-            out.append(f'<h3>{e(g["group"])}</h3><div class="chips">{chips}</div>')
+            proof = (f'<p class="proof">{e(L["proof"])}: {e(g["proof"])}</p>'
+                     if g.get("proof") else "")
+            out.append(f'<h3>{e(g["group"])}</h3><div class="chips">{chips}</div>{proof}')
         return "".join(out)
+
+    # Where the competence clusters sit. Five of them carry the positioning
+    # and belong beside the profile; the regulated-environments cluster is
+    # marked `late` in the data and goes on the second sheet, next to the
+    # ministry mark and the research-allowance seal — which is what evidences
+    # it. The split is in the data because it is an editorial decision, not a
+    # consequence of how tall the column happened to come out.
+    early = [g for g in cv['skills'] if not g.get('late')]
+    late = [g for g in cv['skills'] if g.get('late')]
 
     # Three projects on the page, the rest on GitHub. Seven of them at
     # paragraph length was a third sheet, and a CV that runs to three pages is
@@ -585,11 +624,6 @@ def render(cv, nav=(), lang_code="en"):
                     f'<h2 class="lg">{SECTION["availability"]}{e(L["availability"])}</h2>'
                     + "".join(f'<p class="avail">{e(x)}</p>' for x in cv["availability"]))
 
-    # Taller than the others: this mark is a stacked wordmark beside a ring,
-    # so matching its cap height to theirs makes the whole lockup shrink.
-    ki_park = (logo("ki-park", "KI Park e.V.", 19)
-               or '<span class="txt">KI Park e.V.</span>')
-
     def foot(n, left):
         """Printed and dropped on a pile, a loose second sheet belongs to
         nobody. The name and the page number put it back."""
@@ -609,10 +643,9 @@ def render(cv, nav=(), lang_code="en"):
   <aside class="side">
     {photo()}
     <ul class="contact">{''.join(contact)}</ul>
-    <h2>{SECTION["strengths"]}{e(L["strengths"])}</h2>
-    {bars(cv.get('strengths', []), L['unit'], L['steps'])}
     <h2>{SECTION["skills"]}{e(L["skills"])}</h2>
-    {skill_block(cv['skills'])}
+    <p class="note-sm">{e(L["order_note"])}</p>
+    {skill_block(early)}
   </aside>
   <section class="main">
     <h1>{e(p['name'])}</h1>
@@ -620,7 +653,7 @@ def render(cv, nav=(), lang_code="en"):
     <p class="summary">{e(cv['summary'])}</p>
     <div class="kpis">{kpis}</div>
     <h2>{SECTION["experience"]}{e(L["experience"])}</h2>
-    <div class="tl">{''.join(role(r) for r in cv['experience'][:2])}</div>
+    <div class="tl">{''.join(role(r) for r in cv['experience'][:3])}</div>
   </section>
   {foot(1, e(L['role']) + ' · ' + e(p['email']))}
 </main>
@@ -630,38 +663,22 @@ def render(cv, nav=(), lang_code="en"):
     <h2>{SECTION["map"]}{e(L["map"])}</h2>
     {world(cv.get('map'))}
     <h2 class="lg">{SECTION["languages"]}{e(L["languages"])}</h2>
-    {bars(lang_bars)}
+    {langs(cv["languages"])}
+    {f'<h2>{SECTION["skills"]}{e(L["skills"])}</h2>' + skill_block(late) if late else ""}
+    {f'<p class="note-sm">{e(L["skills_note"])}</p>' if L.get("skills_note") else ""}
     <h2 class="lg">{SECTION["marks"]}{e(L["credentials"])}</h2>
-    <h3 class="lbl">{e(L["funded"])}</h3>
-    <div class="marks">
-      {logo('bmftr', 'German Federal Ministry of Research, Technology and Space', 52)}
-      {f'<p class="mark-note">{e(L["funded_note"])}</p>' if L["funded_note"] else ""}
-    </div>
-    <h3 class="lbl">{e(L["certified"])}</h3>
-    <div class="marks pair">
-      {logo('bsfz-siegel', 'BSFZ — research allowance certified 2026', 52)}
-      {f'<p class="mark-note">{e(L["certified_note"])}</p>' if L["certified_note"] else ""}
-    </div>
-    <h3 class="lbl">{e(L["voluntary"])}</h3>
-    <p class="sub">{e(L["business"])}</p>
-    <div class="marks row">
-      {logo('ki-bundesverband', 'German AI Association', 21)}
-      {ki_park}
-    </div>
-    <p class="sub">{e(L["social"])}</p>
-    <div class="marks row">
-      {logo('rotaract', 'Rotaract Club Berlin International', 27)}
-    </div>
+    {marks(cv, L)}
     {availability}
-    <h2>{SECTION["qr"]}{e(L["online"])}</h2>
-    {qr()}
-    <p class="map-note">adminleo.github.io/cv<br>{e(L["always"])}</p>
+    <p class="avail"><a href="https://adminleo.github.io/cv">adminleo.github.io/cv</a></p>
   </aside>
   <section class="main">
     <h2>{SECTION["experience"]}{e(L["experience"])}</h2>
-    <div class="tl">{''.join(role(r) for r in cv['experience'][2:])}</div>
+    <div class="tl">{''.join(role(r) for r in cv['experience'][3:])}</div>
     <h2>{SECTION["education"]}{e(L["education"])}</h2>
     {''.join(edu(x) for x in cv['education'])}
+    {''.join(listing(x, "body") for x in cv['certificates'])}
+    <h2>{SECTION["engagement"]}{e(L["engagement"])}</h2>
+    {''.join(listing(x, "role") for x in cv['engagement'])}
     <h2>{SECTION["projects"]}{e(L["projects"])}</h2>
     {''.join(project(x) for x in shown)}
     <p class="note">{e(L['rest'])} <a href="https://github.com/adminleo">github.com/adminleo</a></p>
